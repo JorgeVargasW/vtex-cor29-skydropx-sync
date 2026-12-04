@@ -1,0 +1,15 @@
+# Variables de entorno reales (NUNCA subir)
+.env
+.env.*
+!.env.example
+
+# Dependencias y logs
+node_modules/
+*.log
+*.csv
+
+# Estado local y datos de clientes/facturación
+server/data/db.json
+server/data/db.json.tmp
+server/data/sync-cache/*
+!server/data/sync-cache/.gitkeep

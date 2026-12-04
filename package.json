@@ -1,0 +1,19 @@
+{
+  "name": "vtex-cor29-skydropx-sync",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Funciones standalone de sincronización VTEX, Skydropx, COR29, Addi y Google Sheets para agentes IA",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync:orders": "node scripts/sync-gestion-pedidos-4h.mjs",
+    "vtex:invoice": "node scripts/vtex-invoice-order.mjs",
+    "reconcile:addi": "node scripts/reconcile-addi.mjs",
+    "check": "node --check server/loadEnv.js && node --check server/db.js && node --check server/organizations.js && node --check server/webhooks.js && node --check server/cor29.js && node --check server/skydropx.js && node --check server/vtexInvoice.js && node --check scripts/sync-gestion-pedidos-4h.mjs && node --check scripts/vtex-invoice-order.mjs && node --check scripts/reconcile-addi.mjs"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
